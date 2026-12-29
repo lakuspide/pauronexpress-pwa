@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-navy: #0B2559;
+  --color-brand-red: #E61E2A;
+  --color-brand-blue: #1D70B8;
+  --color-brand-gold: #D99B52;
+  --color-brand-obsidian: #070D1A;
+  --color-brand-surface-dark: #111B2E;
+  --color-brand-success: #15803D;
+
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Clear WCAG-compliant keyboard focus rings */
+  :focus-visible {
+    outline: 2px solid #1D70B8;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #38BDF8;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* CTA animations */
+@keyframes aura-shimmer {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-enter {
+  animation: sheet-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-skeleton {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.cta-glow-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.cta-glow-shell::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(120deg, #E61E2A, #1D70B8, #0B2559, #E61E2A);
+  filter: blur(10px);
+  opacity: 0.45;
+  animation: aura-shimmer 3.2s ease-in-out infinite;
+}
+
+.dark .cta-glow-shell::before {
+  background: linear-gradient(120deg, #E61E2A, #38BDF8, #1D70B8, #E61E2A);
+  opacity: 0.6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

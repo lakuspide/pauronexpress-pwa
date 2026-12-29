@@ -1,0 +1,240 @@
+<div class="min-h-screen bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
+  <main class="mx-auto flex max-w-3xl flex-col gap-6 px-4 pt-5 sm:px-6 sm:pt-7">
+    <div class="space-y-1">
+      <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue dark:text-sky-400">
+        {{ lang.tr('nav.help') }}
+      </p>
+      <h1 class="font-display text-2xl font-extrabold italic tracking-tight text-brand-navy dark:text-white sm:text-3xl">
+        {{ lang.tr('help.title') }}
+      </h1>
+      <p class="text-sm text-slate-600 dark:text-slate-300">{{ lang.tr('help.subtitle') }}</p>
+    </div>
+
+    <!-- 1. Direct contact -->
+    <section
+      aria-labelledby="help-contact-title"
+      class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6"
+    >
+      <div class="space-y-1">
+        <h2 id="help-contact-title" class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+          {{ lang.tr('help.contactTitle') }}
+        </h2>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          {{ lang.tr('help.contactDesc') }}
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <li>
+          <a
+            [href]="telHref"
+            class="flex min-h-[64px] flex-col justify-center gap-0.5 rounded-2xl border border-slate-200 bg-[#F4F6F9] px-4 py-3 transition hover:border-brand-navy dark:border-white/10 dark:bg-[#070D1A] dark:hover:border-sky-400"
+          >
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {{ lang.tr('help.call') }}
+            </span>
+            <span class="text-sm font-bold text-brand-navy dark:text-white">{{ profile.phoneDisplay }}</span>
+          </a>
+        </li>
+        <li>
+          <a
+            [href]="mailHref"
+            class="flex min-h-[64px] flex-col justify-center gap-0.5 rounded-2xl border border-slate-200 bg-[#F4F6F9] px-4 py-3 transition hover:border-brand-navy dark:border-white/10 dark:bg-[#070D1A] dark:hover:border-sky-400"
+          >
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {{ lang.tr('help.email') }}
+            </span>
+            <span class="break-all text-xs font-bold text-brand-navy dark:text-white">{{ profile.email }}</span>
+          </a>
+        </li>
+        <li>
+          <a
+            [href]="whatsappHref()"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[64px] flex-col justify-center gap-0.5 rounded-2xl border border-emerald-600 bg-emerald-50 px-4 py-3 transition hover:bg-emerald-100 dark:border-emerald-400/50 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60"
+          >
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+              {{ lang.tr('help.whatsapp') }}
+            </span>
+            <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">wa.me/{{ profile.whatsappDigits }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400">
+        {{ profile.baseCity }} · {{ lang.tr('brand.coverage') }}
+      </p>
+    </section>
+
+    <!-- 2. FAQ accordions (closed by default) -->
+    <section
+      aria-labelledby="help-faq-title"
+      class="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6"
+    >
+      <div class="space-y-1">
+        <h2 id="help-faq-title" class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+          {{ lang.tr('help.faqTitle') }}
+        </h2>
+        <p class="text-xs text-slate-600 dark:text-slate-300">{{ lang.tr('help.faqDesc') }}</p>
+      </div>
+
+      <div class="divide-y divide-slate-100 dark:divide-white/10">
+        @for (entry of faqEntries; track entry.id) {
+          @let expanded = isOpen(entry.id);
+          <div class="py-1">
+            <h3>
+              <button
+                type="button"
+                [attr.id]="'faq-question-' + entry.id"
+                [attr.aria-expanded]="expanded"
+                [attr.aria-controls]="'faq-panel-' + entry.id"
+                (click)="toggleFaq(entry.id)"
+                class="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-2 py-2.5 text-left text-sm font-bold text-brand-navy transition hover:bg-[#F4F6F9] dark:text-white dark:hover:bg-[#070D1A]"
+              >
+                <span>{{ lang.tr(entry.questionKey) }}</span>
+                <span class="shrink-0 text-brand-red" aria-hidden="true">{{ expanded ? '−' : '+' }}</span>
+              </button>
+            </h3>
+            @if (expanded) {
+              <div
+                [attr.id]="'faq-panel-' + entry.id"
+                role="region"
+                [attr.aria-labelledby]="'faq-question-' + entry.id"
+                class="px-2 pb-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300"
+              >
+                {{ lang.tr(entry.answerKey) }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- 3. Service info -->
+    <section
+      aria-labelledby="help-service-title"
+      class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6"
+    >
+      <h2 id="help-service-title" class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+        {{ lang.tr('help.serviceInfoTitle') }}
+      </h2>
+
+      <article class="space-y-2 rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#070D1A]">
+        <h3 class="text-sm font-bold text-brand-navy dark:text-white">{{ lang.tr('help.zonesTitle') }}</h3>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">{{ lang.tr('help.zonesBody') }}</p>
+        <ul class="space-y-1 pl-4 text-xs leading-relaxed text-slate-700 marker:text-brand-red dark:text-slate-300">
+          <li class="list-disc">{{ lang.tr('help.zonesBullet1') }}</li>
+          <li class="list-disc">{{ lang.tr('help.zonesBullet2') }}</li>
+          <li class="list-disc">{{ lang.tr('help.zonesBullet3') }}</li>
+          <li class="list-disc">{{ lang.tr('help.zonesBullet4') }}</li>
+          <li class="list-disc">{{ lang.tr('help.zonesBullet5') }}</li>
+        </ul>
+      </article>
+
+      <article class="space-y-1.5 rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#070D1A]">
+        <h3 class="text-sm font-bold text-brand-navy dark:text-white">{{ lang.tr('help.liftTitle') }}</h3>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">{{ lang.tr('help.liftBody') }}</p>
+      </article>
+
+      <article class="space-y-1.5 rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#070D1A]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-brand-navy dark:text-white">{{ lang.tr('help.photosTitle') }}</h3>
+          <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-brand-blue dark:bg-[#111B2E] dark:text-sky-300">
+            {{ lang.tr('help.retentionDays') }}
+          </span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">{{ lang.tr('help.photosBody') }}</p>
+      </article>
+    </section>
+
+    <!-- 4. Services and coverage (SEO/GEO copy lives here) -->
+    <section
+      aria-labelledby="help-seo-title"
+      class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6"
+    >
+      <div class="space-y-1.5">
+        <h2 id="help-seo-title" class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+          {{ lang.tr('help.seoTitle') }}
+        </h2>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          {{ lang.tr('help.seoIntro') }}
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-bold text-brand-navy dark:text-white">
+          {{ lang.tr('help.servicesTitle') }}
+        </h3>
+        <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          @for (entry of serviceEntries; track entry.titleKey) {
+            <li class="space-y-1 rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#070D1A]">
+              <p class="text-xs font-bold text-brand-navy dark:text-white">
+                {{ lang.tr(entry.titleKey) }}
+              </p>
+              <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {{ lang.tr(entry.textKey) }}
+              </p>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <article class="space-y-1.5 rounded-2xl bg-[#F4F6F9] p-4 dark:bg-[#070D1A]">
+        <h3 class="text-sm font-bold text-brand-navy dark:text-white">
+          {{ lang.tr('help.coverageTitle') }}
+        </h3>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          {{ lang.tr('help.coverageBody') }}
+        </p>
+      </article>
+    </section>
+
+    <!-- 5. Legal block -->
+    <section
+      aria-labelledby="help-legal-title"
+      class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6"
+    >
+      <div class="space-y-1">
+        <h2 id="help-legal-title" class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+          {{ lang.tr('help.legalTitle') }}
+        </h2>
+        <p class="text-xs text-slate-600 dark:text-slate-300">{{ lang.tr('help.legalDesc') }}</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        @for (docId of legalIds; track docId) {
+          <details class="rounded-xl border border-slate-200 bg-[#F4F6F9] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#070D1A]">
+            <summary class="cursor-pointer font-bold text-brand-navy marker:text-brand-red dark:text-white">
+              {{ lang.tr('legal.' + docId + '.title') }}
+            </summary>
+            <p class="pt-1.5 leading-relaxed text-slate-600 dark:text-slate-300">
+              {{ lang.tr('legal.' + docId + '.body') }}
+            </p>
+          </details>
+        }
+      </div>
+
+      @if (profile.fiscalDataPending) {
+        <p class="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-950 dark:border-amber-400/30 dark:bg-amber-950/30 dark:text-amber-200">
+          {{ lang.tr('help.legalPending') }}
+        </p>
+      }
+    </section>
+
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <a
+        routerLink="/"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-brand-navy dark:border-white/20 dark:bg-[#111B2E] dark:text-slate-200"
+      >
+        ← {{ lang.tr('nav.home') }}
+      </a>
+      <a
+        routerLink="/"
+        class="cta-glow-shell inline-flex min-h-[48px] items-center justify-center rounded-xl bg-brand-navy px-5 text-xs font-bold text-white dark:bg-brand-blue"
+      >
+        {{ lang.tr('seo.ctaTitle') }} →
+      </a>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,159 @@
+<div class="min-h-screen bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
+  <main class="mx-auto flex max-w-3xl flex-col gap-6 px-4 pt-5 sm:px-6 sm:pt-7">
+    <div class="flex items-start justify-between gap-3">
+      <div class="space-y-1">
+        <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue dark:text-sky-400">
+          {{ lang.tr('step.3') }}
+        </p>
+        <h1 class="font-display text-2xl font-extrabold italic tracking-tight text-brand-navy dark:text-white sm:text-3xl">
+          {{ lang.tr('step3.title') }}
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-300">{{ lang.tr('step3.subtitle') }}</p>
+      </div>
+      <a
+        routerLink="/servicio"
+        class="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-brand-navy dark:border-white/20 dark:bg-[#111B2E] dark:text-sky-300"
+      >
+        ← {{ lang.tr('common.back') }}
+      </a>
+    </div>
+
+    @if (!draftService.routeStats().hasValidRoute) {
+      <section class="space-y-3 rounded-3xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-400/30 dark:bg-amber-950/30 sm:p-6">
+        <h2 class="font-display text-lg font-extrabold text-amber-950 dark:text-amber-200">
+          {{ lang.tr('step3.noRouteTitle') }}
+        </h2>
+        <p class="text-xs text-amber-900 dark:text-amber-200/90">{{ lang.tr('step3.noRouteDesc') }}</p>
+        <a
+          routerLink="/"
+          class="inline-flex min-h-[44px] items-center rounded-xl bg-brand-navy px-4 text-xs font-bold text-white dark:bg-brand-blue"
+        >
+          {{ lang.tr('step3.goHome') }}
+        </a>
+      </section>
+    } @else if (!draftService.serviceConfigComplete()) {
+      <section class="space-y-3 rounded-3xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-400/30 dark:bg-amber-950/30 sm:p-6">
+        <h2 class="font-display text-lg font-extrabold text-amber-950 dark:text-amber-200">
+          {{ lang.tr('step3.serviceMissingTitle') }}
+        </h2>
+        <p class="text-xs text-amber-900 dark:text-amber-200/90">{{ lang.tr('step3.serviceMissingDesc') }}</p>
+        <a
+          routerLink="/servicio"
+          class="inline-flex min-h-[44px] items-center rounded-xl bg-brand-navy px-4 text-xs font-bold text-white dark:bg-brand-blue"
+        >
+          {{ lang.tr('step3.goService') }}
+        </a>
+      </section>
+    } @else {
+      @let displacement = draftService.displacement();
+
+      <!-- Trip and service summary (no selector here: category and property are chosen in step 2) -->
+      <section class="grid grid-cols-1 gap-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:grid-cols-2 sm:p-6">
+        <div class="sm:col-span-2">
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('step3.routeLabel') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">
+            {{ draftService.routeStats().originLabel }} → {{ draftService.routeStats().destinationLabel }}
+          </p>
+          @if (draftService.routeStats().distanceKm !== null) {
+            <p class="text-[11px] font-semibold text-brand-blue dark:text-sky-400">
+              {{ lang.tr('step3.distanceApprox', { km: draftService.routeStats().distanceKm }) }}
+            </p>
+          }
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('step3.dateLabel') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">{{ dateLabel() }}</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('step3.photosLabel') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">
+            {{ draftService.draft().photos.length }} {{ lang.tr('step2.photosCount') }}
+          </p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('step3.categoryLabel') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">{{ categoryLabel() }}</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('step3.propertyLabel') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">{{ propertyLabel() }}</p>
+        </div>
+      </section>
+
+      <!-- Oriented displacement estimate only: no closed total, extras or ferry price -->
+      <section class="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6">
+        <div class="space-y-1">
+          <h2 class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+            {{ lang.tr('step3.displacementTitle') }}
+          </h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            {{ lang.tr('step3.displacementOnly') }}
+          </p>
+        </div>
+
+        @if (displacement.requiresContact) {
+          <div class="space-y-1.5 rounded-2xl border border-brand-blue/30 bg-[#EAF1FF] p-4 dark:border-sky-400/40 dark:bg-[#122C4A]/70">
+            <p class="text-sm font-bold text-brand-navy dark:text-white">
+              {{ lang.tr('step3.ferryTitle') }}
+            </p>
+            <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+              {{ lang.tr('step3.ferryDesc') }}
+            </p>
+          </div>
+        } @else if (displacement.amountEur !== null) {
+          <div class="space-y-2 rounded-2xl border border-slate-200 bg-[#F4F6F9] p-4 dark:border-white/10 dark:bg-[#070D1A]">
+            <p class="font-display text-3xl font-extrabold tabular-nums text-brand-navy dark:text-white">
+              {{ lang.formatNumber(displacement.amountEur) }} €
+            </p>
+            @if (displacement.distanceKm !== null && displacement.ratePerKm !== null) {
+              <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                {{ lang.tr('step3.distanceApprox', { km: displacement.distanceKm }) }}
+                · {{ lang.formatNumber(displacement.ratePerKm) }} €/km · {{ modeLabel() }}
+              </p>
+            }
+          </div>
+        } @else {
+          <p class="rounded-2xl border border-slate-200 bg-[#F4F6F9] p-4 text-xs leading-relaxed text-slate-700 dark:border-white/10 dark:bg-[#070D1A] dark:text-slate-300">
+            {{ lang.tr('step3.unavailableDesc') }}
+          </p>
+        }
+
+        <p class="rounded-2xl bg-[#F4F6F9] px-4 py-3 text-xs leading-relaxed text-slate-600 dark:bg-[#070D1A] dark:text-slate-300">
+          {{ lang.tr('step3.displacementNote') }}
+        </p>
+        <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          {{ lang.tr('step3.estimateNote') }}
+        </p>
+      </section>
+
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <a
+          routerLink="/servicio"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-brand-navy dark:border-white/20 dark:bg-[#111B2E] dark:text-slate-200"
+        >
+          ← {{ lang.tr('step3.editService') }}
+        </a>
+        <div class="cta-glow-shell flex-1 rounded-2xl sm:max-w-sm">
+          <button
+            type="button"
+            (click)="continueToCheckout()"
+            class="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand-navy px-5 text-sm font-bold text-white shadow-sm transition hover:opacity-95 active:scale-[0.98] dark:bg-brand-blue"
+          >
+            <span>{{ lang.tr('step3.continueCta') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    }
+  </main>
+</div>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PauronExpress">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2559" />
+      <stop offset="100%" stop-color="#07193D" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#1D70B8" stroke-width="10" stroke-opacity="0.35" />
+  <path d="M96 318 L178 318 L160 344 L78 344 Z" fill="#E61E2A" />
+  <path d="M126 178 H302 C314 178 322 186 322 198 V292 H126 Z" fill="#FFFFFF" />
+  <path d="M322 214 H372 C382 214 390 220 396 229 L418 264 V292 H322 Z" fill="#FFFFFF" />
+  <path d="M336 228 H366 L388 260 H336 Z" fill="#1D70B8" />
+  <rect x="116" y="290" width="312" height="18" rx="9" fill="#E61E2A" />
+  <circle cx="192" cy="322" r="28" fill="#070D1A" stroke="#FFFFFF" stroke-width="10" />
+  <circle cx="364" cy="322" r="28" fill="#070D1A" stroke="#FFFFFF" stroke-width="10" />
+  <rect x="158" y="206" width="132" height="56" rx="8" fill="#0B2559" />
+  <path d="M180 234 H268 M248 218 L268 234 L248 250" fill="none" stroke="#D99B52" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

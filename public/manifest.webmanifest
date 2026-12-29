@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "PauronExpress — Mudanzas en Catalunya, Península y Baleares",
+  "short_name": "PauronExpress",
+  "description": "Mudanzas en Catalunya, transporte exclusivo y exprés desde Barcelona, rutas Zona 1 y Zona 2 y mudanzas a Baleares con ferry (CP 07xxx). Presupuesto neto con referencia PX.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "theme_color": "#0B2559",
+  "background_color": "#070D1A",
+  "icons": [
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
