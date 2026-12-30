@@ -127,6 +127,7 @@ describe('QuoteCheckout (step 4)', () => {
     await fillAndSubmitCheckout(fixture);
     const text = el.textContent ?? '';
     expect(text).toContain('Presupuesto guardado');
+    expect(el.querySelector('#checkout-saved-status')?.getAttribute('tabindex')).toBe('-1');
     expect(text).toContain('Enviar resumen por WhatsApp');
     expect(text).toContain('Abrir WhatsApp con el resumen');
     const referenceMatch = /PX-\d{4}/.exec(text);
@@ -169,14 +170,15 @@ describe('QuoteCheckout (step 4)', () => {
     expect(installBtn).toBeTruthy();
     installBtn?.click();
     await fixture.whenStable();
-    expect(el.textContent).toContain('En iPhone / iPad (Safari)');
-    expect(el.textContent).toContain('Añadir a pantalla de inicio');
+    expect(el.textContent).toContain('En Android (Chrome, Edge o Samsung Internet)');
+    expect(el.textContent).toContain('Instalar app');
 
     const reviewLink = el.querySelector<HTMLAnchorElement>('a[href*="google.com/maps/search"]');
     expect(reviewLink).toBeTruthy();
     expect(reviewLink?.getAttribute('target')).toBe('_blank');
     expect(reviewLink?.getAttribute('rel')).toBe('noopener noreferrer');
-    expect(reviewLink?.textContent).toContain(`Dejar reseña en Google · ${reference}`);
+    expect(reviewLink?.textContent).toContain('Dejar reseña en Google');
+    expect(reviewLink?.textContent).toContain(reference);
   });
 
   it('opens WhatsApp externally with the saved PX reference without resetting state', async () => {

@@ -19,17 +19,27 @@
     font-family: var(--font-body);
     scroll-behavior: smooth;
     color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Keep focused fields and in-page jumps clear of the sticky header and bottom nav */
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
   html.dark {
     color-scheme: dark;
   }
 
-  /* Prevent iOS Safari auto-zoom on form controls */
-  input,
-  select,
-  textarea {
-    font-size: 16px;
+  /* Avoid the 300 ms double-tap delay and accidental zoom on controls */
+  button,
+  a,
+  summary,
+  label,
+  [role='button'],
+  [role='radio'],
+  [role='option'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Clear WCAG-compliant keyboard focus rings */
@@ -45,6 +55,17 @@
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/*
+ * Keep form controls at 16px on phones so iOS Safari does not auto-zoom when
+ * one is focused. This rule is intentionally outside @layer so utility classes
+ * such as `text-sm` cannot shrink inputs below the zoom-safe size.
+ */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  font-size: 16px;
 }
 
 .tabular-nums {

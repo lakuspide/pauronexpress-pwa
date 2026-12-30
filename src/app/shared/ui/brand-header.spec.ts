@@ -49,4 +49,38 @@ describe('BrandHeader language flags', () => {
     fixture.detectChanges();
     expect(lang.language()).toBe('en');
   });
+
+  it('opens the compact mobile menu, switches language and closes on selection or outside tap', async () => {
+    const fixture = TestBed.createComponent(BrandHeader);
+    const lang = TestBed.inject(LanguageService);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector<HTMLButtonElement>('[data-language-menu] > button');
+    expect(trigger).toBeTruthy();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('false');
+    expect(el.querySelector('[role="menu"]')).toBeNull();
+
+    trigger?.click();
+    fixture.detectChanges();
+    expect(trigger?.getAttribute('aria-expanded')).toBe('true');
+    const items = Array.from(el.querySelectorAll<HTMLButtonElement>('[role="menu"] button'));
+    expect(items).toHaveLength(3);
+    expect(items.map((item) => item.textContent?.replace('✓', '').trim())).toEqual([
+      'Español',
+      'Català',
+      'English',
+    ]);
+
+    items[1]?.click();
+    fixture.detectChanges();
+    expect(lang.language()).toBe('ca');
+    expect(el.querySelector('[role="menu"]')).toBeNull();
+
+    trigger?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('[role="menu"]')).toBeTruthy();
+    document.body.click();
+    fixture.detectChanges();
+    expect(el.querySelector('[role="menu"]')).toBeNull();
+  });
 });

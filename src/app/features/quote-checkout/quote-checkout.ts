@@ -40,7 +40,7 @@ export class QuoteCheckout {
   protected readonly saveError = signal<string | null>(null);
   protected readonly googleError = signal<string | null>(null);
   protected readonly formAttempted = signal<boolean>(false);
-  protected readonly iosGuideOpen = signal<boolean>(false);
+  protected readonly manualGuideOpen = signal<boolean>(false);
   protected readonly installFeedback = signal<string | null>(null);
   protected readonly whatsappOpened = signal<boolean>(false);
 
@@ -162,6 +162,7 @@ export class QuoteCheckout {
       !this.draftService.serviceConfigComplete()
     ) {
       this.audio.playClick();
+      this.focusFirstInvalidField();
       return;
     }
     this.submitting.set(true);
@@ -174,11 +175,43 @@ export class QuoteCheckout {
       const saved = await this.expedienteRepo.create(input);
       this.savedExpediente.set(saved);
       this.audio.playSuccess();
+      this.revealSavedSummary();
     } catch {
       this.saveError.set(this.lang.tr('step4.saveError'));
     } finally {
       this.submitting.set(false);
     }
+  }
+
+  /** Brings the first invalid field into view and opens the keyboard on mobile. */
+  private focusFirstInvalidField(): void {
+    if (typeof document === 'undefined') return;
+    const fieldId = this.fullNameError()
+      ? 'checkout-full-name'
+      : this.phoneError()
+        ? 'checkout-phone'
+        : this.emailError()
+          ? 'checkout-email'
+          : null;
+    if (!fieldId) return;
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    if (typeof field.scrollIntoView === 'function') {
+      field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  /** The saved reference lives at the top of the page, so bring it back on screen. */
+  private revealSavedSummary(): void {
+    window.setTimeout(() => {
+      const status = document.getElementById('checkout-saved-status');
+      if (!status) return;
+      if (typeof status.scrollIntoView === 'function') {
+        status.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      status.focus({ preventScroll: true });
+    }, 0);
   }
 
   protected reviewUrl(expediente: Expediente): string {
@@ -189,6 +222,10 @@ export class QuoteCheckout {
     this.audio.playClick();
     if (this.pwa.hasNativePrompt()) {
       const outcome = await this.pwa.promptInstall();
+      if (outcome === 'unavailable') {
+        this.manualGuideOpen.set(true);
+        return;
+      }
       this.installFeedback.set(
         outcome === 'accepted'
           ? this.lang.tr('step4.pwaAccepted')
@@ -196,7 +233,7 @@ export class QuoteCheckout {
       );
       return;
     }
-    this.iosGuideOpen.set(true);
+    this.manualGuideOpen.set(true);
   }
 
   /** Opens WhatsApp externally; never resets the draft or the saved expediente. */

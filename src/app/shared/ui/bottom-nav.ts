@@ -24,7 +24,8 @@ interface NavItem {
           <a
             [routerLink]="item.link"
             [attr.aria-current]="item.active ? 'page' : null"
-            class="flex min-h-[58px] flex-col items-center justify-center gap-0.5 px-2 py-1.5 text-[11px] font-semibold transition"
+            (click)="onItemClick(item, $event)"
+            class="flex min-h-[58px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[10px] font-semibold transition min-[360px]:px-2 min-[360px]:text-[11px]"
             [class.text-brand-navy]="item.active"
             [class.dark:text-sky-400]="item.active"
             [class.text-slate-600]="!item.active"
@@ -78,6 +79,14 @@ export class BottomNav {
     ),
     { initialValue: this.router.url }
   );
+
+  protected onItemClick(item: NavItem, event: Event): void {
+    if (!item.active) return;
+    event.preventDefault();
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   protected readonly items = computed<readonly NavItem[]>(() => {
     const path = (this.url().split('?')[0] ?? '/').replace(/\/+$/, '') || '/';

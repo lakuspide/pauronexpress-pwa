@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
+<div class="min-h-dvh bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
   <main class="mx-auto flex max-w-3xl flex-col gap-6 px-4 pt-5 sm:px-6 sm:pt-7">
     <div class="flex items-start justify-between gap-3">
       <div class="space-y-1">
@@ -15,7 +15,7 @@
       @if (!savedExpediente()) {
         <a
           routerLink="/presupuesto"
-          class="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-brand-navy dark:border-white/20 dark:bg-[#111B2E] dark:text-sky-300"
+          class="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-slate-300 bg-white px-3.5 text-xs font-bold text-brand-navy dark:border-white/20 dark:bg-[#111B2E] dark:text-sky-300"
         >
           ← {{ lang.tr('common.back') }}
         </a>
@@ -51,12 +51,14 @@
     } @else if (savedExpediente(); as saved) {
       <!-- Saved state: PX reference exists before any WhatsApp action -->
       <section
+        id="checkout-saved-status"
         role="status"
         aria-live="polite"
-        class="space-y-2 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-200 sm:p-6"
+        tabindex="-1"
+        class="scroll-mt-24 space-y-2 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950 focus:outline-none dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-200 sm:p-6"
       >
         <p class="text-xs font-bold uppercase tracking-wide">{{ lang.tr('step4.savedTitle') }}</p>
-        <p class="font-display text-3xl font-extrabold tabular-nums">
+        <p class="font-display text-[26px] font-extrabold tabular-nums sm:text-3xl">
           {{ lang.tr('step4.referenceLabel') }}: {{ saved.referenceCode }}
         </p>
         <p class="text-xs">{{ lang.tr('step4.savedStatus') }}</p>
@@ -141,13 +143,21 @@
           </button>
         }
 
-        @if (pwa.showIosGuide() || iosGuideOpen()) {
+        @if (pwa.showIosGuide() || manualGuideOpen()) {
           <div class="rounded-2xl border border-blue-200 bg-white p-4 text-xs leading-relaxed text-slate-700 dark:border-white/10 dark:bg-[#0B1324] dark:text-slate-200">
-            <p class="font-bold text-brand-navy dark:text-white">{{ lang.tr('step4.iosGuideTitle') }}</p>
+            <p class="font-bold text-brand-navy dark:text-white">
+              {{ pwa.isIos() ? lang.tr('step4.iosGuideTitle') : lang.tr('step4.androidGuideTitle') }}
+            </p>
             <ol class="mt-1.5 list-decimal space-y-1 pl-4">
-              <li>{{ lang.tr('step4.iosGuide1') }}</li>
-              <li>{{ lang.tr('step4.iosGuide2') }}</li>
-              <li>{{ lang.tr('step4.iosGuide3') }}</li>
+              @if (pwa.isIos()) {
+                <li>{{ lang.tr('step4.iosGuide1') }}</li>
+                <li>{{ lang.tr('step4.iosGuide2') }}</li>
+                <li>{{ lang.tr('step4.iosGuide3') }}</li>
+              } @else {
+                <li>{{ lang.tr('step4.androidGuide1') }}</li>
+                <li>{{ lang.tr('step4.androidGuide2') }}</li>
+                <li>{{ lang.tr('step4.androidGuide3') }}</li>
+              }
             </ol>
           </div>
         }
@@ -174,10 +184,11 @@
           target="_blank"
           rel="noopener noreferrer"
           (click)="onOpenWhatsApp($event)"
-          class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#15803D] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#126b33] active:scale-[0.98]"
+          class="inline-flex min-h-[48px] w-full flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl bg-[#15803D] px-5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#126b33] active:scale-[0.98]"
         >
           <span aria-hidden="true">💬</span>
-          <span>{{ lang.tr('step4.whatsappCta') }} · {{ saved.referenceCode }}</span>
+          <span>{{ lang.tr('step4.whatsappCta') }}</span>
+          <span class="whitespace-nowrap">· {{ saved.referenceCode }}</span>
         </a>
 
         @if (whatsappOpened()) {
@@ -199,9 +210,10 @@
           [href]="reviewUrl(saved)"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl border border-brand-red bg-white px-4 text-xs font-bold text-brand-red transition hover:bg-[#FFEDEB] dark:border-rose-400/50 dark:bg-[#070D1A] dark:text-rose-300"
+          class="inline-flex min-h-[46px] w-full flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-2xl border border-brand-red bg-white px-4 py-2 text-xs font-bold text-brand-red transition hover:bg-[#FFEDEB] dark:border-rose-400/50 dark:bg-[#070D1A] dark:text-rose-300"
         >
-          <span>{{ lang.tr('moves.reviewCta') }} · {{ saved.referenceCode }}</span>
+          <span>{{ lang.tr('moves.reviewCta') }}</span>
+          <span class="whitespace-nowrap">· {{ saved.referenceCode }}</span>
           <span aria-hidden="true">↗</span>
         </a>
       </section>
@@ -300,12 +312,14 @@
               id="checkout-full-name"
               type="text"
               autocomplete="name"
+              autocapitalize="words"
+              enterkeyhint="next"
               [value]="fullName()"
               (input)="onFullNameInput($event)"
               [placeholder]="lang.tr('step4.fullNamePlaceholder')"
               [attr.aria-invalid]="formAttempted() && !!fullNameError()"
               [attr.aria-describedby]="formAttempted() && fullNameError() ? 'checkout-full-name-error' : null"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
+              class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
             />
             @if (formAttempted() && fullNameError()) {
               <p id="checkout-full-name-error" class="text-[11px] font-semibold text-brand-red dark:text-rose-400">
@@ -324,12 +338,13 @@
                 type="tel"
                 autocomplete="tel"
                 inputmode="tel"
+                enterkeyhint="next"
                 [value]="phone()"
                 (input)="onPhoneInput($event)"
                 [placeholder]="lang.tr('step4.phonePlaceholder')"
                 [attr.aria-invalid]="formAttempted() && !!phoneError()"
                 [attr.aria-describedby]="formAttempted() && phoneError() ? 'checkout-phone-error' : null"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
+                class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
               />
               @if (formAttempted() && phoneError()) {
                 <p id="checkout-phone-error" class="text-[11px] font-semibold text-brand-red dark:text-rose-400">
@@ -346,12 +361,16 @@
                 id="checkout-email"
                 type="email"
                 autocomplete="email"
+                inputmode="email"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
                 [value]="email()"
                 (input)="onEmailInput($event)"
                 [placeholder]="lang.tr('step4.emailPlaceholder')"
                 [attr.aria-invalid]="formAttempted() && !!emailError()"
                 [attr.aria-describedby]="formAttempted() && emailError() ? 'checkout-email-error' : null"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
+                class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 dark:border-white/15 dark:bg-[#070D1A] dark:text-white"
               />
               @if (formAttempted() && emailError()) {
                 <p id="checkout-email-error" class="text-[11px] font-semibold text-brand-red dark:text-rose-400">
@@ -380,7 +399,7 @@
                 <button
                   type="button"
                   (click)="auth.signOut()"
-                  class="min-h-[36px] rounded-full border border-slate-300 px-3 text-[11px] font-semibold text-brand-navy dark:border-white/20 dark:text-slate-200"
+                  class="min-h-[44px] rounded-full border border-slate-300 px-3 text-[11px] font-semibold text-brand-navy dark:border-white/20 dark:text-slate-200"
                 >
                   {{ lang.tr('step4.googleSignOut') }}
                 </button>

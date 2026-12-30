@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
+<div class="min-h-dvh bg-[#F4F6FA] transition-colors dark:bg-[#070D1A]">
   <main class="mx-auto flex max-w-3xl flex-col gap-6 px-4 pt-5 sm:px-6 sm:pt-7">
     <div class="space-y-1">
       <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-brand-blue dark:text-sky-400">
@@ -204,11 +204,12 @@
 
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         @for (docId of legalIds; track docId) {
-          <details class="rounded-xl border border-slate-200 bg-[#F4F6F9] px-3 py-2 text-xs dark:border-white/10 dark:bg-[#070D1A]">
-            <summary class="cursor-pointer font-bold text-brand-navy marker:text-brand-red dark:text-white">
-              {{ lang.tr('legal.' + docId + '.title') }}
+          <details class="rounded-xl border border-slate-200 bg-[#F4F6F9] px-3 py-1 text-xs dark:border-white/10 dark:bg-[#070D1A]">
+            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 font-bold text-brand-navy marker:content-none [&::-webkit-details-marker]:hidden dark:text-white">
+              <span>{{ lang.tr('legal.' + docId + '.title') }}</span>
+              <span class="shrink-0 text-brand-red" aria-hidden="true">+</span>
             </summary>
-            <p class="pt-1.5 leading-relaxed text-slate-600 dark:text-slate-300">
+            <p class="pb-2 leading-relaxed text-slate-600 dark:text-slate-300">
               {{ lang.tr('legal.' + docId + '.body') }}
             </p>
           </details>

@@ -12,7 +12,7 @@ export type AccessPointKind = 'origin' | 'destination';
     <div
       class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-[#F4F6F9] p-4 dark:border-white/10 dark:bg-[#070D1A]"
     >
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <label
           [for]="idPrefix() + '-floor-input'"
           class="inline-flex min-w-0 items-center gap-2 text-xs font-bold text-brand-navy dark:text-white"
@@ -24,34 +24,33 @@ export type AccessPointKind = 'origin' | 'destination';
             [class.bg-brand-red]="point() === 'destination'"
             aria-hidden="true"
           ></span>
-          <span class="truncate">{{ title() }}</span>
+          <span>{{ title() }}</span>
         </label>
-        <span
-          class="max-w-[55%] truncate text-right text-[11px] font-semibold text-slate-500 dark:text-slate-400"
-        >
+        <span class="text-right text-[11px] font-semibold text-slate-500 dark:text-slate-400">
           {{ displayValue() }}
         </span>
       </div>
 
       <div
-        class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 focus-within:border-brand-navy dark:border-white/10 dark:bg-[#111B2E] dark:focus-within:border-sky-400"
+        class="flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 focus-within:border-brand-navy dark:border-white/10 dark:bg-[#111B2E] dark:focus-within:border-sky-400"
       >
         <input
           [id]="idPrefix() + '-floor-input'"
           type="text"
           autocomplete="off"
+          enterkeyhint="done"
           [value]="value().floor"
           [placeholder]="lang.tr('access.placeholder')"
           [attr.aria-label]="lang.tr('access.floorAria', { title: title() })"
           (input)="onFloorInput($event)"
-          class="w-full border-none bg-transparent p-0 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
+          class="w-full min-w-0 border-none bg-transparent p-0 text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
         />
         @if (value().floor) {
           <button
             type="button"
             (click)="clearFloor()"
             [attr.aria-label]="lang.tr('access.clearAria', { title: title() })"
-            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
+            class="-my-2.5 -mr-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg leading-none text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -69,7 +68,7 @@ export type AccessPointKind = 'origin' | 'destination';
             type="button"
             [attr.aria-pressed]="floorSelected"
             (click)="selectFloor(floor)"
-            class="rounded-full border px-2.5 py-1 text-[11px] font-semibold transition active:scale-[0.97]"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full border px-3 text-xs font-semibold transition active:scale-[0.97]"
             [class.border-brand-navy]="floorSelected"
             [class.bg-brand-navy]="floorSelected"
             [class.text-white]="floorSelected"
@@ -98,7 +97,7 @@ export type AccessPointKind = 'origin' | 'destination';
             type="button"
             [attr.aria-pressed]="active"
             (click)="selectLift(mode)"
-            class="rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition active:scale-[0.98]"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-xs font-semibold transition active:scale-[0.98]"
             [class.border-brand-navy]="active"
             [class.bg-[#EEF0FF]]="active"
             [class.text-brand-navy]="active"

@@ -22,7 +22,7 @@ type RouteField = 'origin' | 'destination';
       <!-- Origin -->
       <div class="relative">
         <label
-          class="relative flex items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-colors dark:bg-[#070D1A]"
+          class="relative flex min-h-[44px] items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-colors dark:bg-[#070D1A]"
           [class.border-brand-red]="isOriginInvalid()"
           [class.border-slate-200]="!isOriginInvalid()"
           [class.dark:border-white/10]="!isOriginInvalid()"
@@ -33,6 +33,9 @@ type RouteField = 'origin' | 'destination';
             type="text"
             role="combobox"
             autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="search"
             [attr.aria-label]="lang.tr('search.originAria')"
             aria-autocomplete="list"
             [attr.aria-controls]="idPrefix() + 'origin-listbox'"
@@ -42,7 +45,7 @@ type RouteField = 'origin' | 'destination';
             (blur)="closeSoon()"
             (input)="onOriginInput($event)"
             [placeholder]="lang.tr('search.originPlaceholder')"
-            class="w-full border-none bg-transparent p-0 text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
+            class="w-full min-w-0 border-none bg-transparent p-0 text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
           />
           @if (origin()) {
             <button
@@ -50,7 +53,7 @@ type RouteField = 'origin' | 'destination';
               (mousedown)="$event.preventDefault()"
               (click)="clearOrigin()"
               [attr.aria-label]="lang.tr('search.clearOrigin')"
-              class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
+              class="-my-2.5 -mr-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg leading-none text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -62,7 +65,7 @@ type RouteField = 'origin' | 'destination';
             [id]="idPrefix() + 'origin-listbox'"
             role="listbox"
             [attr.aria-label]="lang.tr('search.suggestOrigin')"
-            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
+            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
           >
             @for (place of originSuggestions(); track place.id) {
               <li>
@@ -72,7 +75,7 @@ type RouteField = 'origin' | 'destination';
                   aria-selected="false"
                   (mousedown)="$event.preventDefault()"
                   (click)="pickPlace('origin', place)"
-                  class="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-left text-xs font-semibold text-brand-navy hover:bg-[#FFEDEB] dark:text-white dark:hover:bg-[#3A1520]"
+                  class="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold text-brand-navy hover:bg-[#FFEDEB] dark:text-white dark:hover:bg-[#3A1520]"
                 >
                   <span class="truncate">{{ place.label }}</span>
                   @if (place.region === 'baleares') {
@@ -90,7 +93,7 @@ type RouteField = 'origin' | 'destination';
       <!-- Destination -->
       <div class="relative">
         <label
-          class="relative flex items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-colors dark:bg-[#070D1A]"
+          class="relative flex min-h-[44px] items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-colors dark:bg-[#070D1A]"
           [class.border-brand-red]="isDestInvalid()"
           [class.border-slate-200]="!isDestInvalid()"
           [class.dark:border-white/10]="!isDestInvalid()"
@@ -101,6 +104,9 @@ type RouteField = 'origin' | 'destination';
             type="text"
             role="combobox"
             autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            enterkeyhint="search"
             [attr.aria-label]="lang.tr('search.destAria')"
             aria-autocomplete="list"
             [attr.aria-controls]="idPrefix() + 'destination-listbox'"
@@ -110,7 +116,7 @@ type RouteField = 'origin' | 'destination';
             (blur)="closeSoon()"
             (input)="onDestInput($event)"
             [placeholder]="lang.tr('search.destPlaceholder')"
-            class="w-full border-none bg-transparent p-0 text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
+            class="w-full min-w-0 border-none bg-transparent p-0 text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
           />
           @if (destination()) {
             <button
@@ -118,7 +124,7 @@ type RouteField = 'origin' | 'destination';
               (mousedown)="$event.preventDefault()"
               (click)="clearDest()"
               [attr.aria-label]="lang.tr('search.clearDest')"
-              class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
+              class="-my-2.5 -mr-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg leading-none text-slate-500 hover:text-brand-red dark:text-slate-400 dark:hover:text-white"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -130,7 +136,7 @@ type RouteField = 'origin' | 'destination';
             [id]="idPrefix() + 'destination-listbox'"
             role="listbox"
             [attr.aria-label]="lang.tr('search.suggestDest')"
-            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-48 overflow-y-auto rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
+            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
           >
             @for (place of destSuggestions(); track place.id) {
               <li>
@@ -140,7 +146,7 @@ type RouteField = 'origin' | 'destination';
                   aria-selected="false"
                   (mousedown)="$event.preventDefault()"
                   (click)="pickPlace('destination', place)"
-                  class="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[10px] px-2.5 py-2 text-left text-xs font-semibold text-brand-navy hover:bg-[#FFEDEB] dark:text-white dark:hover:bg-[#3A1520]"
+                  class="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left text-sm font-semibold text-brand-navy hover:bg-[#FFEDEB] dark:text-white dark:hover:bg-[#3A1520]"
                 >
                   <span class="truncate">{{ place.label }}</span>
                   @if (place.region === 'baleares') {
