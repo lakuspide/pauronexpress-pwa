@@ -65,7 +65,7 @@ type RouteField = 'origin' | 'destination';
             [id]="idPrefix() + 'origin-listbox'"
             role="listbox"
             [attr.aria-label]="lang.tr('search.suggestOrigin')"
-            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
+            class="absolute left-0 right-0 top-[calc(100%_+_4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
           >
             @for (place of originSuggestions(); track place.id) {
               <li>
@@ -136,7 +136,7 @@ type RouteField = 'origin' | 'destination';
             [id]="idPrefix() + 'destination-listbox'"
             role="listbox"
             [attr.aria-label]="lang.tr('search.suggestDest')"
-            class="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
+            class="absolute left-0 right-0 top-[calc(100%_+_4px)] z-30 max-h-56 overflow-y-auto overscroll-contain rounded-[12px] border border-slate-200 bg-white p-1.5 shadow-lg dark:border-white/15 dark:bg-[#070D1A]"
           >
             @for (place of destSuggestions(); track place.id) {
               <li>

@@ -76,7 +76,7 @@ import { LanguageFlag } from './language-flag';
               <div
                 role="menu"
                 [attr.aria-label]="lang.tr('brand.languageAria')"
-                class="animate-sheet-enter absolute right-0 top-[calc(100%+6px)] z-50 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-white/15 dark:bg-[#0B1324]"
+                class="animate-sheet-enter absolute right-0 top-[calc(100%_+_6px)] z-50 w-44 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-white/15 dark:bg-[#0B1324]"
               >
                 @for (option of languageOptions; track option.code) {
                   @let active = lang.language() === option.code;
