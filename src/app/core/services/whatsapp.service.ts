@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BUSINESS_PROFILE } from '../domain/business.models';
 import type { Expediente } from '../domain/expediente.models';
+import { formatPropertyAccess } from '../domain/property-access';
+import type { PropertyAccess } from '../domain/trip.models';
 import type { Language } from '../i18n/language.types';
 import { TRANSLATIONS } from '../i18n/translations';
 import { resolvePropertyType, resolveServiceCategory } from '../../shared/data/catalog.data';
@@ -50,12 +52,20 @@ export function buildExpedienteWhatsAppMessage(expediente: Expediente, language:
     expediente.estimatedPriceEur === null
       ? t['whatsapp.displacementContact']
       : `${formatAmount(expediente.estimatedPriceEur, language)} € (${t['whatsapp.displacementOnly']})`;
+  const accessLabel = (access: PropertyAccess): string =>
+    formatPropertyAccess(
+      access,
+      (lift) => lookup(`access.lift.${lift}`),
+      t['access.unspecified']
+    );
 
   return [
     t['whatsapp.header'],
     '',
     `• ${t['whatsapp.reference']}: ${expediente.referenceCode}`,
     `• ${t['whatsapp.route']}: ${routeLabel}`,
+    `• ${t['access.originSummary']}: ${accessLabel(expediente.originAccess)}`,
+    `• ${t['access.destinationSummary']}: ${accessLabel(expediente.destinationAccess)}`,
     `• ${t['whatsapp.date']}: ${dateLabel} · ${timeLabel}`,
     `• ${t['whatsapp.category']}: ${categoryLabel}`,
     `• ${t['whatsapp.property']}: ${propertyLabel}`,

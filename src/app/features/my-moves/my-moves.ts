@@ -2,6 +2,8 @@ import { Component, inject, signal, type OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BUSINESS_PROFILE } from '../../core/domain/business.models';
 import type { Expediente } from '../../core/domain/expediente.models';
+import { formatPropertyAccess } from '../../core/domain/property-access';
+import type { PropertyAccess } from '../../core/domain/trip.models';
 import {
   buildExpedienteReviewUrl,
   clearExpedientePhotos,
@@ -141,6 +143,14 @@ export class MyMoves implements OnInit {
       category
     );
     return this.lang.tr(`propertyType.${propertyType}`);
+  }
+
+  protected accessLabel(access: PropertyAccess): string {
+    return formatPropertyAccess(
+      access,
+      (lift) => this.lang.tr(`access.lift.${lift}`),
+      this.lang.tr('access.unspecified')
+    );
   }
 
   protected extrasLabel(expediente: Expediente): string {

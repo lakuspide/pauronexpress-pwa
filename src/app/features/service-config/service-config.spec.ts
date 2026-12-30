@@ -56,6 +56,65 @@ describe('ServiceConfig (step 2)', () => {
     }
   });
 
+  it('shows and persists origin and destination floor, lift and service hoist access', async () => {
+    const fixture = TestBed.createComponent(ServiceConfig);
+    const draft = TestBed.inject(TripDraftService);
+    draft.updateRoute('Barcelona', 'Madrid', null, null);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
+
+    expect(text).toContain('Accesos de los inmuebles');
+    expect(text).toContain('Origen · Planta y ascensor');
+    expect(text).toContain('Destino · Planta y ascensor');
+    expect(text).toContain('Sin indicar');
+    expect(text).toContain('Ascensor pequeño / montacargas');
+
+    const originFloors = el.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Plantas frecuentes para Origen · Planta y ascensor"]'
+    );
+    const thirdFloor = Array.from(originFloors?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
+      (button) => (button.textContent ?? '').trim() === '3º'
+    );
+    thirdFloor?.click();
+    await fixture.whenStable();
+
+    const originLifts = el.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Tipo de ascensor o montacargas para Origen · Planta y ascensor"]'
+    );
+    const noLift = Array.from(originLifts?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
+      (button) => (button.textContent ?? '').trim() === 'Sin ascensor'
+    );
+    noLift?.click();
+    await fixture.whenStable();
+
+    const destFloors = el.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Plantas frecuentes para Destino · Planta y ascensor"]'
+    );
+    const groundFloor = Array.from(destFloors?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
+      (button) => (button.textContent ?? '').trim() === 'Bajo'
+    );
+    groundFloor?.click();
+    await fixture.whenStable();
+
+    const destLifts = el.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Tipo de ascensor o montacargas para Destino · Planta y ascensor"]'
+    );
+    const smallLift = Array.from(destLifts?.querySelectorAll<HTMLButtonElement>('button') ?? []).find(
+      (button) => (button.textContent ?? '').trim() === 'Ascensor pequeño / montacargas'
+    );
+    smallLift?.click();
+    await fixture.whenStable();
+
+    expect(draft.draft().originAccess).toEqual({ floor: '3º', lift: 'sin-ascensor' });
+    expect(draft.draft().destinationAccess).toEqual({
+      floor: 'Bajo',
+      lift: 'ascensor-pequeno',
+    });
+    expect(el.textContent).toContain('3º · Sin ascensor');
+    expect(el.textContent).toContain('Bajo · Ascensor pequeño / montacargas');
+  });
+
   it('requires category and property type before continuing and shows no prices inside selector cards', async () => {
     const fixture = TestBed.createComponent(ServiceConfig);
     const draft = TestBed.inject(TripDraftService);

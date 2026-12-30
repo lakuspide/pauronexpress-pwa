@@ -2,6 +2,8 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import type { Expediente } from '../../core/domain/expediente.models';
 import { buildExpedienteReviewUrl } from '../../core/domain/expediente-lifecycle';
+import { formatPropertyAccess } from '../../core/domain/property-access';
+import type { PropertyAccess } from '../../core/domain/trip.models';
 import { LanguageService } from '../../core/i18n/language.service';
 import { EXPEDIENTE_REPOSITORY } from '../../core/ports/expediente-repository.port';
 import { AuthPortService } from '../../core/services/auth-port.service';
@@ -57,6 +59,12 @@ export class QuoteCheckout {
     const propertyType = resolvePropertyType(d.propertyType, d.roomsPresetId, category);
     return this.lang.tr(`propertyType.${propertyType}`);
   });
+  protected readonly originAccessLabel = computed(() =>
+    this.accessLabel(this.draftService.draft().originAccess)
+  );
+  protected readonly destinationAccessLabel = computed(() =>
+    this.accessLabel(this.draftService.draft().destinationAccess)
+  );
   protected readonly extrasLabel = computed(() => {
     const extras = this.draftService.draft().selectedExtras;
     if (extras.length === 0) return this.lang.tr('whatsapp.none');
@@ -122,6 +130,14 @@ export class QuoteCheckout {
       phone: this.phone(),
       email: this.email(),
     });
+  }
+
+  protected accessLabel(access: PropertyAccess): string {
+    return formatPropertyAccess(
+      access,
+      (lift) => this.lang.tr(`access.lift.${lift}`),
+      this.lang.tr('access.unspecified')
+    );
   }
 
   protected async onGoogleSignIn(): Promise<void> {

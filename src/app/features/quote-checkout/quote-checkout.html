@@ -86,6 +86,14 @@
             <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('step3.propertyLabel') }}</dt>
             <dd class="font-bold text-brand-navy dark:text-white">{{ propertyLabel() }}</dd>
           </div>
+          <div>
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('access.originSummary') }}</dt>
+            <dd class="font-bold text-brand-navy dark:text-white">{{ accessLabel(saved.originAccess) }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('access.destinationSummary') }}</dt>
+            <dd class="font-bold text-brand-navy dark:text-white">{{ accessLabel(saved.destinationAccess) }}</dd>
+          </div>
           <div class="sm:col-span-2">
             <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('moves.extras') }}</dt>
             <dd class="font-bold text-brand-navy dark:text-white">{{ extrasLabel() }}</dd>
@@ -240,6 +248,14 @@
           <div>
             <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('step3.propertyLabel') }}</dt>
             <dd class="font-bold text-brand-navy dark:text-white">{{ propertyLabel() }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('access.originSummary') }}</dt>
+            <dd class="font-bold text-brand-navy dark:text-white">{{ originAccessLabel() }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('access.destinationSummary') }}</dt>
+            <dd class="font-bold text-brand-navy dark:text-white">{{ destinationAccessLabel() }}</dd>
           </div>
           <div class="sm:col-span-2">
             <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ lang.tr('moves.extras') }}</dt>

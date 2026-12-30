@@ -13,9 +13,14 @@ import { CUSTOMER_REVIEWS, OFFER_ROUTES, computeDisplacementEstimate } from './c
 import {
   toPhotoMetaDto,
   type InsforgePriceLineDto,
+  type InsforgePropertyAccessDto,
   type InsforgeQuoteRequestDto,
   type InsforgeQuoteResponseDto,
 } from './quote.dto';
+
+function toPropertyAccessDto(access: BookingDraft['originAccess']): InsforgePropertyAccessDto {
+  return { floor: access.floor.trim(), lift: access.lift };
+}
 
 function displacementDetail(displacement: DisplacementEstimate): string {
   if (displacement.requiresContact) return 'ferry-contact';
@@ -47,6 +52,8 @@ export function toInsforgeQuoteDto(
     destination_text: draft.destination.trim(),
     service_category: draft.serviceCategory,
     property_type: draft.propertyType,
+    origin_access: toPropertyAccessDto(draft.originAccess),
+    destination_access: toPropertyAccessDto(draft.destinationAccess),
     tier_id: draft.tierId,
     selected_extra_ids: [...draft.selectedExtras],
     rooms_preset_id: draft.roomsPresetId,
@@ -81,6 +88,11 @@ export function toNewExpedienteInput(
     destination: draft.destination.trim(),
     serviceCategory: draft.serviceCategory,
     propertyType: draft.propertyType,
+    originAccess: { ...draft.originAccess, floor: draft.originAccess.floor.trim() },
+    destinationAccess: {
+      ...draft.destinationAccess,
+      floor: draft.destinationAccess.floor.trim(),
+    },
     tierId: draft.tierId,
     selectedExtras: [...draft.selectedExtras],
     roomsPresetId: draft.roomsPresetId,

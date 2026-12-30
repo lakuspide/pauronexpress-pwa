@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import type { Expediente, NewExpedienteInput } from '../../core/domain/expediente.models';
 import { QUOTE_REFERENCE_PATTERN } from '../../core/domain/expediente.models';
+import { sanitizePropertyAccess } from '../../core/domain/property-access';
 import type { ExpedienteRepositoryPort } from '../../core/ports/expediente-repository.port';
 import { resolvePropertyType, resolveServiceCategory } from './catalog.data';
 
@@ -35,7 +36,13 @@ function normalizeExpediente(e: Expediente): Expediente {
     e.roomsPresetId ?? 'piso-1-2',
     serviceCategory
   );
-  return { ...e, serviceCategory, propertyType };
+  return {
+    ...e,
+    serviceCategory,
+    propertyType,
+    originAccess: sanitizePropertyAccess(e.originAccess),
+    destinationAccess: sanitizePropertyAccess(e.destinationAccess),
+  };
 }
 
 /**

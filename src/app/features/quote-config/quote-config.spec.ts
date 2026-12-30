@@ -19,6 +19,8 @@ describe('QuoteConfig (step 3 displacement estimate)', () => {
     draft.updateRoute('Barcelona', 'Madrid', null, null);
     draft.selectServiceCategory('hogar');
     draft.selectPropertyType('piso-pequeno');
+    draft.setOriginAccess({ floor: '3º', lift: 'con-ascensor' });
+    draft.setDestinationAccess({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     draft.toggleExtra('plataforma-elevadora');
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
@@ -32,6 +34,10 @@ describe('QuoteConfig (step 3 displacement estimate)', () => {
     expect(text).toContain('únicamente al desplazamiento');
     expect(text).toContain('Hogar');
     expect(text).toContain('Piso pequeño');
+    expect(text).toContain('Acceso origen');
+    expect(text).toContain('3º · Con ascensor');
+    expect(text).toContain('Acceso destino');
+    expect(text).toContain('Bajo · Ascensor pequeño / montacargas');
     expect(text).not.toContain('Total presupuesto neto');
     expect(text).not.toContain('Desglose');
     expect(text).not.toContain('1.090');

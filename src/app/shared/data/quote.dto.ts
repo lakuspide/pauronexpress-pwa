@@ -1,4 +1,9 @@
-import type { PropertyType, RoomPresetId, ServiceCategory } from '../../core/domain/trip.models';
+import type {
+  LiftMode,
+  PropertyType,
+  RoomPresetId,
+  ServiceCategory,
+} from '../../core/domain/trip.models';
 import type {
   DatePreference,
   ExtraId,
@@ -30,6 +35,11 @@ export interface InsforgePriceLineDto {
   readonly detail: string;
 }
 
+export interface InsforgePropertyAccessDto {
+  readonly floor: string;
+  readonly lift: LiftMode | null;
+}
+
 /**
  * Wire DTOs prepared for Phase 2 Insforge backend integration. Amounts are
  * net and only represent an oriented displacement estimate; no tax field
@@ -42,6 +52,8 @@ export interface InsforgeQuoteRequestDto {
   readonly destination_text: string;
   readonly service_category: ServiceCategory | null;
   readonly property_type: PropertyType | null;
+  readonly origin_access: InsforgePropertyAccessDto;
+  readonly destination_access: InsforgePropertyAccessDto;
   readonly tier_id: TierId;
   readonly selected_extra_ids: readonly ExtraId[];
   readonly rooms_preset_id: RoomPresetId;

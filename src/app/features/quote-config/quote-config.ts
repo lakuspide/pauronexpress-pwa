@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { formatPropertyAccess } from '../../core/domain/property-access';
+import type { PropertyAccess } from '../../core/domain/trip.models';
 import { LanguageService } from '../../core/i18n/language.service';
 import { TripDraftService } from '../../core/services/trip-draft.service';
 import { TruckAudioService } from '../../core/services/truck-audio.service';
@@ -50,6 +52,22 @@ export class QuoteConfig {
       ? this.lang.tr('step3.roundTrip')
       : this.lang.tr('step3.oneWay')
   );
+
+  protected readonly originAccessLabel = computed(() =>
+    this.accessLabel(this.draftService.draft().originAccess)
+  );
+
+  protected readonly destinationAccessLabel = computed(() =>
+    this.accessLabel(this.draftService.draft().destinationAccess)
+  );
+
+  private accessLabel(access: PropertyAccess): string {
+    return formatPropertyAccess(
+      access,
+      (lift) => this.lang.tr(`access.lift.${lift}`),
+      this.lang.tr('access.unspecified')
+    );
+  }
 
   protected continueToCheckout(): void {
     this.audio.unlock();

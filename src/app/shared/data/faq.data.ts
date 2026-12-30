@@ -17,6 +17,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
   { id: 'media', questionKey: 'help.faq.q4', answerKey: 'help.faq.a4' },
   { id: 'retention', questionKey: 'help.faq.q5', answerKey: 'help.faq.a5' },
   { id: 'google', questionKey: 'help.faq.q6', answerKey: 'help.faq.a6' },
+  { id: 'pets-plants', questionKey: 'help.faq.q7', answerKey: 'help.faq.a7' },
 ] as const;
 
 export const LEGAL_DOCUMENT_IDS = [

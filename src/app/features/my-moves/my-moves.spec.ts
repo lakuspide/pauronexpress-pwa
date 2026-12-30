@@ -16,6 +16,8 @@ function expedienteInput(overrides: Partial<NewExpedienteInput> = {}): NewExpedi
     destination: 'Madrid',
     serviceCategory: 'hogar',
     propertyType: 'piso-pequeno',
+    originAccess: { floor: '3º', lift: 'con-ascensor' },
+    destinationAccess: { floor: 'Bajo', lift: 'ascensor-pequeno' },
     tierId: 'mudanza-hogar',
     selectedExtras: [],
     roomsPresetId: 'piso-1-2',
@@ -77,11 +79,16 @@ describe('MyMoves', () => {
     expect(text).toContain('Barcelona → Madrid');
     expect(text).toContain('Hogar');
     expect(text).toContain('Piso pequeño');
+    expect(text).toContain('3º · Con ascensor');
+    expect(text).toContain('Bajo · Ascensor pequeño / montacargas');
     expect(text).toContain('Desplazamiento (estimación)');
     expect(text).toContain('981,18 € · Solo desplazamiento');
     const link = el.querySelector<HTMLAnchorElement>('a[href*="wa.me"]');
     expect(link?.getAttribute('target')).toBe('_blank');
-    expect(decodeURIComponent(link?.getAttribute('href') ?? '')).toContain(saved.referenceCode);
+    const decoded = decodeURIComponent(link?.getAttribute('href') ?? '');
+    expect(decoded).toContain(saved.referenceCode);
+    expect(decoded).toContain('Acceso origen: 3º · Con ascensor');
+    expect(decoded).toContain('Acceso destino: Bajo · Ascensor pequeño / montacargas');
   });
 
   it('marks a service as finished and enables a one-tap review link keyed to PX and customer', async () => {

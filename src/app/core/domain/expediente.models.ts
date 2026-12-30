@@ -2,6 +2,7 @@ import type {
   CustomerDetails,
   DatePreference,
   ExtraId,
+  PropertyAccess,
   PropertyType,
   QuotePhoto,
   RoomPresetId,
@@ -38,6 +39,8 @@ export interface Expediente {
   readonly destination: string;
   readonly serviceCategory: ServiceCategory | null;
   readonly propertyType: PropertyType | null;
+  readonly originAccess: PropertyAccess;
+  readonly destinationAccess: PropertyAccess;
   readonly tierId: TierId;
   readonly selectedExtras: readonly ExtraId[];
   readonly roomsPresetId: RoomPresetId;

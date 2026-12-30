@@ -16,6 +16,8 @@ function input(overrides: Partial<NewExpedienteInput> = {}): NewExpedienteInput 
     destination: 'Madrid',
     serviceCategory: 'hogar',
     propertyType: 'piso-pequeno',
+    originAccess: { floor: '', lift: null },
+    destinationAccess: { floor: '', lift: null },
     tierId: 'mudanza-hogar',
     selectedExtras: [],
     roomsPresetId: 'piso-1-2',
@@ -61,6 +63,22 @@ describe('MockExpedienteRepository', () => {
     const list = await repo.list();
     expect(list[0]?.status).toBe('servicio_finalizado');
     expect(list[0]?.hasIncident).toBe(true);
+  });
+
+  it('normalizes legacy stored expedientes without access details', async () => {
+    const storedRecord: Record<string, unknown> = {
+      ...input(),
+      referenceCode: 'PX-4321',
+      createdAtIso: '2026-12-01T09:00:00.000Z',
+      reviewRequest: null,
+    };
+    delete storedRecord['originAccess'];
+    delete storedRecord['destinationAccess'];
+    window.localStorage.setItem(EXPEDIENTES_STORAGE_KEY, JSON.stringify([storedRecord]));
+    const repo = TestBed.inject(MockExpedienteRepository);
+    const [legacy] = await repo.list();
+    expect(legacy?.originAccess).toEqual({ floor: '', lift: null });
+    expect(legacy?.destinationAccess).toEqual({ floor: '', lift: null });
   });
 
   it('never reuses existing references when picking a code', () => {

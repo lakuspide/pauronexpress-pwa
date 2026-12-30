@@ -16,6 +16,8 @@ function expediente(overrides: Partial<Expediente> = {}): Expediente {
     destination: 'Madrid',
     serviceCategory: 'hogar',
     propertyType: 'piso-pequeno',
+    originAccess: { floor: '3º', lift: 'con-ascensor' },
+    destinationAccess: { floor: 'Bajo', lift: 'ascensor-pequeno' },
     tierId: 'mudanza-hogar',
     selectedExtras: [],
     roomsPresetId: 'piso-1-2',
@@ -57,6 +59,8 @@ describe('WhatsApp summary message', () => {
     const message = buildExpedienteWhatsAppMessage(expediente(), 'es');
     expect(message).toContain('PX-4321');
     expect(message).toContain('Barcelona → Madrid');
+    expect(message).toContain('Acceso origen: 3º · Con ascensor');
+    expect(message).toContain('Acceso destino: Bajo · Ascensor pequeño / montacargas');
     expect(message).toContain('Categoría: Hogar');
     expect(message).toContain('Tipo de inmueble: Piso pequeño');
     expect(message).toContain('Desplazamiento (estimación): 981,18 € (solo desplazamiento)');
@@ -69,6 +73,18 @@ describe('WhatsApp summary message', () => {
     expect(message).toContain('Laura García');
     expect(message).not.toContain('Presupuesto neto');
     expect(message.toLowerCase()).not.toMatch(/iva|vat|impuest/);
+  });
+
+  it('uses localized access labels and unspecified fallback in ca and en', () => {
+    const messageCa = buildExpedienteWhatsAppMessage(expediente(), 'ca');
+    expect(messageCa).toContain('Accés origen: 3º · Amb ascensor');
+    expect(messageCa).toContain('Accés destí: Bajo · Ascensor petit / muntacàrregues');
+    const messageEn = buildExpedienteWhatsAppMessage(
+      expediente({ originAccess: { floor: '', lift: null } }),
+      'en'
+    );
+    expect(messageEn).toContain('Origin access: Not specified');
+    expect(messageEn).toContain('Destination access: Bajo · Small lift / service hoist');
   });
 
   it('states that Balearic ferry displacement is quoted in direct contact without fixed price', () => {

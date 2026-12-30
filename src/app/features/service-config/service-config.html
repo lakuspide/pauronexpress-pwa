@@ -118,6 +118,33 @@
       }
     </section>
 
+    <!-- Property access: floor and lift / service hoist at origin and destination -->
+    <section class="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111B2E] sm:p-6">
+      <div class="space-y-1">
+        <h2 class="font-display text-base font-extrabold text-brand-navy dark:text-white">
+          {{ lang.tr('step2.accessTitle') }}
+        </h2>
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          {{ lang.tr('step2.accessDesc') }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <app-access-point-editor
+          point="origin"
+          [title]="lang.tr('access.originTitle')"
+          [value]="draftService.draft().originAccess"
+          (valueChange)="setOriginAccess($event)"
+        />
+        <app-access-point-editor
+          point="destination"
+          [title]="lang.tr('access.destinationTitle')"
+          [value]="draftService.draft().destinationAccess"
+          (valueChange)="setDestinationAccess($event)"
+        />
+      </div>
+    </section>
+
     <!-- Inventory and base fleet -->
     <section class="flex items-start gap-3 rounded-3xl border border-blue-200 bg-blue-50/80 p-5 dark:border-sky-400/30 dark:bg-sky-950/40 sm:p-6">
       <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white text-xl dark:bg-[#0B1324]" aria-hidden="true">🚚</span>

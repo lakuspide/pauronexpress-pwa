@@ -9,12 +9,14 @@ import {
   type DatePreference,
   type ExtraId,
   type OfferRoute,
+  type PropertyAccess,
   type PropertyType,
   type QuotePhoto,
   type RoutePlace,
   type ServiceCategory,
   type TimeWindow,
 } from '../domain/trip.models';
+import { sanitizePropertyAccess } from '../domain/property-access';
 import {
   computeDisplacementEstimate,
   computeRouteStats,
@@ -26,7 +28,9 @@ import { PlaceCatalogService } from '../../shared/data/place-catalog.service';
 
 export const DRAFT_STORAGE_KEY = 'pauronexpress_booking_v3';
 export const LEGACY_DRAFT_STORAGE_KEY = 'pauronexpress_booking_v2';
-export const DRAFT_SCHEMA_VERSION = 4;
+export const DRAFT_SCHEMA_VERSION = 5;
+/** v4 introduced nullable step-2 category/property selections; v5 adds access details. */
+const CURRENT_STEP2_SHAPE_VERSION = 4;
 
 interface StoredDraft extends BookingDraft {
   readonly schemaVersion: number;
@@ -44,6 +48,8 @@ export function createInitialDraft(): BookingDraft {
     destinationPlace: null,
     serviceCategory: null,
     propertyType: null,
+    originAccess: { floor: '', lift: null },
+    destinationAccess: { floor: '', lift: null },
     tierId: 'mudanza-hogar',
     selectedExtras: [],
     roomsPresetId: 'piso-1-2',
@@ -144,7 +150,7 @@ export function migrateStoredDraft(raw: unknown): BookingDraft {
   };
 
   const storedVersion = typeof parsed.schemaVersion === 'number' ? parsed.schemaVersion : 0;
-  const isCurrentShape = storedVersion >= DRAFT_SCHEMA_VERSION;
+  const isCurrentShape = storedVersion >= CURRENT_STEP2_SHAPE_VERSION;
   const rawCategory = isServiceCategory(parsed.serviceCategory) ? parsed.serviceCategory : null;
   const rawPropertyType = isPropertyType(parsed.propertyType) ? parsed.propertyType : null;
 
@@ -190,6 +196,8 @@ export function migrateStoredDraft(raw: unknown): BookingDraft {
     destinationPlace: parsed.destinationPlace ?? null,
     serviceCategory,
     propertyType,
+    originAccess: sanitizePropertyAccess(parsed.originAccess),
+    destinationAccess: sanitizePropertyAccess(parsed.destinationAccess),
     tierId: tierForCategory(serviceCategory),
     selectedExtras: sanitizeExtras(parsed.selectedExtras),
     roomsPresetId: roomsPresetForProperty(propertyType),
@@ -315,6 +323,20 @@ export class TripDraftService {
       ...prev,
       propertyType,
       roomsPresetId: roomsPresetForProperty(propertyType),
+    }));
+  }
+
+  setOriginAccess(access: PropertyAccess): void {
+    this.updateDraft((prev) => ({
+      ...prev,
+      originAccess: sanitizePropertyAccess(access),
+    }));
+  }
+
+  setDestinationAccess(access: PropertyAccess): void {
+    this.updateDraft((prev) => ({
+      ...prev,
+      destinationAccess: sanitizePropertyAccess(access),
     }));
   }
 

@@ -61,6 +61,13 @@ describe('Help FAQ and index.html structured data coherence', () => {
     });
   });
 
+  it('clarifies pet and plant transport with special treatment in every language', () => {
+    expect(TRANSLATIONS.es['help.faq.q7']).toContain('mascotas y plantas');
+    expect(TRANSLATIONS.es['help.faq.a7']).toContain('tratamiento especial');
+    expect(TRANSLATIONS.ca['help.faq.a7']).toContain('tractament especial');
+    expect(TRANSLATIONS.en['help.faq.a7']).toContain('special treatment');
+  });
+
   it('publishes MovingCompany, Service by zone without Canarias, and real 3-review AggregateRating', () => {
     const graph = readJsonLdGraph();
     const company = graph.find((node) => node['@type'] === 'MovingCompany');

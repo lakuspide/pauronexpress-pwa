@@ -16,6 +16,8 @@ function draft(overrides: Partial<BookingDraft> = {}): BookingDraft {
     destinationPlace: null,
     serviceCategory: 'hogar',
     propertyType: 'piso-pequeno',
+    originAccess: { floor: ' 3º ', lift: 'con-ascensor' },
+    destinationAccess: { floor: ' Bajo ', lift: 'ascensor-pequeno' },
     tierId: 'integral-vip',
     selectedExtras: ['montaje'],
     roomsPresetId: 'piso-1-2',
@@ -87,6 +89,8 @@ describe('Reference catalog and Insforge DTO adapters', () => {
     expect(dto.auth_user_id).toBe('u-1');
     expect(dto.service_category).toBe('hogar');
     expect(dto.property_type).toBe('piso-pequeno');
+    expect(dto.origin_access).toEqual({ floor: '3º', lift: 'con-ascensor' });
+    expect(dto.destination_access).toEqual({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     expect(dto.rooms_preset_id).toBe('piso-1-2');
     expect(dto.customer).toEqual({
       full_name: 'Laura García',
@@ -117,6 +121,8 @@ describe('Reference catalog and Insforge DTO adapters', () => {
     expect(input.estimatedPriceEur).toBe(981.18);
     expect(input.serviceCategory).toBe('hogar');
     expect(input.propertyType).toBe('piso-pequeno');
+    expect(input.originAccess).toEqual({ floor: '3º', lift: 'con-ascensor' });
+    expect(input.destinationAccess).toEqual({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     expect(input.customer.fullName).toBe('Laura García');
     expect(input.photos).toEqual(source.photos);
   });

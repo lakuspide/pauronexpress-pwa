@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import {
   SERVICE_CATEGORY_IDS,
   type ExtraId,
+  type PropertyAccess,
   type PropertyType,
   type QuotePhoto,
   type ServiceCategory,
@@ -20,6 +21,7 @@ import {
   PROPERTY_TYPES,
   propertyTypesForCategory,
 } from '../../shared/data/catalog.data';
+import { AccessPointEditor } from '../../shared/ui/access-point-editor';
 
 function createPhotoId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -30,7 +32,7 @@ function createPhotoId(): string {
 
 @Component({
   selector: 'app-service-config',
-  imports: [RouterLink],
+  imports: [RouterLink, AccessPointEditor],
   templateUrl: './service-config.html',
 })
 export class ServiceConfig {
@@ -90,6 +92,14 @@ export class ServiceConfig {
   protected selectProperty(id: PropertyType): void {
     this.audio.playToggle(true);
     this.draftService.selectPropertyType(id);
+  }
+
+  protected setOriginAccess(access: PropertyAccess): void {
+    this.draftService.setOriginAccess(access);
+  }
+
+  protected setDestinationAccess(access: PropertyAccess): void {
+    this.draftService.setDestinationAccess(access);
   }
 
   protected isExtraActive(id: ExtraId): boolean {

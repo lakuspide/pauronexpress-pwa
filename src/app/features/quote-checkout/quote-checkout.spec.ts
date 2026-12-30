@@ -73,6 +73,8 @@ describe('QuoteCheckout (step 4)', () => {
   it('shows summary, displacement-only estimate, optional Google sign-in and no WhatsApp link before saving', async () => {
     const draft = TestBed.inject(TripDraftService);
     completeService(draft);
+    draft.setOriginAccess({ floor: '3º', lift: 'con-ascensor' });
+    draft.setDestinationAccess({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     const fixture = await createFixture();
     const el = fixture.nativeElement as HTMLElement;
     const text = el.textContent ?? '';
@@ -81,6 +83,10 @@ describe('QuoteCheckout (step 4)', () => {
     expect(text).toContain('Solo desplazamiento');
     expect(text).toContain('Hogar');
     expect(text).toContain('Piso pequeño');
+    expect(text).toContain('Acceso origen');
+    expect(text).toContain('3º · Con ascensor');
+    expect(text).toContain('Acceso destino');
+    expect(text).toContain('Bajo · Ascensor pequeño / montacargas');
     expect(text).toContain('Continuar con Google');
     expect(text).toContain('No bloquea el guardado');
     expect(text).toContain('Guarda primero tu presupuesto');
@@ -105,6 +111,8 @@ describe('QuoteCheckout (step 4)', () => {
     const draft = TestBed.inject(TripDraftService);
     const repo = TestBed.inject(EXPEDIENTE_REPOSITORY);
     completeService(draft);
+    draft.setOriginAccess({ floor: '3º', lift: 'con-ascensor' });
+    draft.setDestinationAccess({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     const fixture = await createFixture();
     const el = fixture.nativeElement as HTMLElement;
 
@@ -131,6 +139,8 @@ describe('QuoteCheckout (step 4)', () => {
     expect(saved[0]?.authUserId).toBeNull();
     expect(saved[0]?.serviceCategory).toBe('hogar');
     expect(saved[0]?.propertyType).toBe('piso-pequeno');
+    expect(saved[0]?.originAccess).toEqual({ floor: '3º', lift: 'con-ascensor' });
+    expect(saved[0]?.destinationAccess).toEqual({ floor: 'Bajo', lift: 'ascensor-pequeno' });
     expect(saved[0]?.estimatedPriceEur).toBe(981.18);
     expect(saved[0]?.customer.email).toBe('laura@example.com');
 
@@ -141,6 +151,8 @@ describe('QuoteCheckout (step 4)', () => {
     const href = whatsappLink?.getAttribute('href') ?? '';
     const decoded = decodeURIComponent(href.split('text=')[1] ?? '');
     expect(decoded).toContain(reference);
+    expect(decoded).toContain('Acceso origen: 3º · Con ascensor');
+    expect(decoded).toContain('Acceso destino: Bajo · Ascensor pequeño / montacargas');
     expect(decoded).toContain('Categoría: Hogar');
     expect(decoded).toContain('Tipo de inmueble: Piso pequeño');
     expect(decoded).toContain('Desplazamiento (estimación): 981,18 € (solo desplazamiento)');

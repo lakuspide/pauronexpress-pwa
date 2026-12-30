@@ -88,6 +88,18 @@
           </p>
           <p class="text-sm font-bold text-brand-navy dark:text-white">{{ propertyLabel() }}</p>
         </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('access.originSummary') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">{{ originAccessLabel() }}</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {{ lang.tr('access.destinationSummary') }}
+          </p>
+          <p class="text-sm font-bold text-brand-navy dark:text-white">{{ destinationAccessLabel() }}</p>
+        </div>
       </section>
 
       <!-- Oriented displacement estimate only: no closed total, extras or ferry price -->

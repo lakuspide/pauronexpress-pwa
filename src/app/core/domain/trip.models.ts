@@ -31,6 +31,14 @@ export const PROPERTY_TYPE_IDS = [
 ] as const;
 export type PropertyType = (typeof PROPERTY_TYPE_IDS)[number];
 
+export const LIFT_MODES = ['con-ascensor', 'sin-ascensor', 'ascensor-pequeno'] as const;
+export type LiftMode = (typeof LIFT_MODES)[number];
+
+export interface PropertyAccess {
+  readonly floor: string;
+  readonly lift: LiftMode | null;
+}
+
 export type DatePreference = 'esta-semana' | 'elegir-fecha' | 'urgente';
 export type TimeWindow = 'manana' | 'tarde';
 export type TariffZoneId = 'catalunya' | 'zona-1' | 'zona-2' | 'insular-1';
@@ -127,6 +135,8 @@ export interface BookingDraft {
   readonly destinationPlace: RoutePlace | null;
   readonly serviceCategory: ServiceCategory | null;
   readonly propertyType: PropertyType | null;
+  readonly originAccess: PropertyAccess;
+  readonly destinationAccess: PropertyAccess;
   readonly tierId: TierId;
   readonly selectedExtras: readonly ExtraId[];
   readonly roomsPresetId: RoomPresetId;

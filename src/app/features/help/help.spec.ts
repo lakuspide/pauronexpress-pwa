@@ -37,12 +37,21 @@ describe('Help page', () => {
     const faqButtons = Array.from(
       el.querySelectorAll<HTMLButtonElement>('button[aria-controls^="faq-panel-"]')
     );
-    expect(faqButtons).toHaveLength(6);
+    expect(faqButtons).toHaveLength(7);
     for (const button of faqButtons) {
       expect(button.getAttribute('aria-expanded')).toBe('false');
     }
     expect(el.textContent).not.toContain('Trabajamos en toda la Península y en las Islas Baleares');
     expect(el.textContent).not.toContain('No. La plataforma elevadora es un extra opcional');
+    expect(el.textContent).not.toContain('Las mascotas y las plantas no se incluyen');
+
+    faqButtons[6]?.click();
+    await fixture.whenStable();
+    expect(faqButtons[6]?.getAttribute('aria-expanded')).toBe('true');
+    expect(el.textContent).toContain('mascotas y las plantas');
+    expect(el.textContent).toContain('tratamiento especial');
+    faqButtons[6]?.click();
+    await fixture.whenStable();
 
     faqButtons[1]?.click();
     await fixture.whenStable();

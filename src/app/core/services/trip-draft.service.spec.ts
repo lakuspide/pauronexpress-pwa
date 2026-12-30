@@ -26,6 +26,8 @@ describe('TripDraftService', () => {
     expect(service.draft().roomsPresetId).toBe('piso-1-2');
     expect(service.draft().photos).toEqual([]);
     expect(service.draft().selectedExtras).toEqual([]);
+    expect(service.draft().originAccess).toEqual({ floor: '', lift: null });
+    expect(service.draft().destinationAccess).toEqual({ floor: '', lift: null });
     expect(service.serviceConfigComplete()).toBe(false);
   });
 
@@ -151,14 +153,34 @@ describe('TripDraftService', () => {
     expect(service.draft().customer.fullName).toBe('Laura García');
   });
 
-  it('persists schema v4 and migrates legacy v2 drafts into category and property type', () => {
+  it('persists property access floor and lift / service hoist in the current schema', () => {
+    const service = TestBed.inject(TripDraftService);
+    service.setOriginAccess({ floor: ' 3º ', lift: 'con-ascensor' });
+    service.setDestinationAccess({ floor: 'Bajo', lift: 'ascensor-pequeno' });
+    expect(service.draft().originAccess).toEqual({ floor: '3º', lift: 'con-ascensor' });
+    expect(service.draft().destinationAccess).toEqual({
+      floor: 'Bajo',
+      lift: 'ascensor-pequeno',
+    });
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const reloaded = TestBed.inject(TripDraftService);
+    expect(reloaded.draft().originAccess).toEqual({ floor: '3º', lift: 'con-ascensor' });
+    expect(reloaded.draft().destinationAccess).toEqual({
+      floor: 'Bajo',
+      lift: 'ascensor-pequeno',
+    });
+  });
+
+  it('persists schema v5 and migrates legacy v2 drafts into category and property type', () => {
     const service = TestBed.inject(TripDraftService);
     service.updateRoute('Barcelona', 'Madrid', null, null);
     const stored = JSON.parse(window.localStorage.getItem(DRAFT_STORAGE_KEY) ?? '{}') as {
       schemaVersion?: number;
     };
     expect(stored.schemaVersion).toBe(DRAFT_SCHEMA_VERSION);
-    expect(DRAFT_SCHEMA_VERSION).toBe(4);
+    expect(DRAFT_SCHEMA_VERSION).toBe(5);
 
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({});
@@ -188,6 +210,8 @@ describe('TripDraftService', () => {
     expect(migrated.draft().roomsPresetId).toBe('piso-1-2');
     expect(migrated.draft().datePreference).toBe('urgente');
     expect(migrated.draft().timeWindow).toBe('tarde');
+    expect(migrated.draft().originAccess).toEqual({ floor: '', lift: null });
+    expect(migrated.draft().destinationAccess).toEqual({ floor: '', lift: null });
     expect(migrated.draft().customDate).toBe(getDefaultTravelDateIso());
     expect(window.localStorage.getItem(LEGACY_DRAFT_STORAGE_KEY)).toBeNull();
     expect(window.localStorage.getItem(DRAFT_STORAGE_KEY)).not.toBeNull();
@@ -198,6 +222,36 @@ describe('TripDraftService', () => {
       DRAFT_STORAGE_KEY,
       JSON.stringify({
         schemaVersion: DRAFT_SCHEMA_VERSION,
+        pickup: 'Barcelona',
+        destination: 'Madrid',
+        originPlace: null,
+        destinationPlace: null,
+        serviceCategory: null,
+        propertyType: null,
+        originAccess: { floor: '', lift: null },
+        destinationAccess: { floor: '', lift: null },
+        tierId: 'mudanza-hogar',
+        selectedExtras: [],
+        roomsPresetId: 'piso-1-2',
+        datePreference: 'esta-semana',
+        customDate: getDefaultTravelDateIso(),
+        timeWindow: 'manana',
+        notes: '',
+        photos: [],
+        customer: { fullName: '', phone: '', email: '' },
+      })
+    );
+    const service = TestBed.inject(TripDraftService);
+    expect(service.draft().serviceCategory).toBeNull();
+    expect(service.draft().propertyType).toBeNull();
+    expect(service.serviceConfigComplete()).toBe(false);
+  });
+
+  it('migrates legacy v4 drafts without access and preserves explicit null step-2 selections', () => {
+    window.localStorage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 4,
         pickup: 'Barcelona',
         destination: 'Madrid',
         originPlace: null,
@@ -218,6 +272,7 @@ describe('TripDraftService', () => {
     const service = TestBed.inject(TripDraftService);
     expect(service.draft().serviceCategory).toBeNull();
     expect(service.draft().propertyType).toBeNull();
-    expect(service.serviceConfigComplete()).toBe(false);
+    expect(service.draft().originAccess).toEqual({ floor: '', lift: null });
+    expect(service.draft().destinationAccess).toEqual({ floor: '', lift: null });
   });
 });

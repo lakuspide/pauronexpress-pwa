@@ -22,6 +22,8 @@ function baseExpediente(overrides: Partial<Expediente> = {}): Expediente {
     destination: 'Madrid',
     serviceCategory: 'hogar',
     propertyType: 'piso-pequeno',
+    originAccess: { floor: '3º', lift: 'con-ascensor' },
+    destinationAccess: { floor: 'Bajo', lift: 'sin-ascensor' },
     tierId: 'mudanza-hogar',
     selectedExtras: [],
     roomsPresetId: 'piso-1-2',
